@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const SCRIPT_PATH = path.resolve('/home/antigravity/dopagakiller/dopagakiller.user.js');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SCRIPT_PATH = path.resolve(__dirname, '..', 'dopagakiller.user.js');
 const scriptSource = fs.readFileSync(SCRIPT_PATH, 'utf8');
 
 // ---------------------------------------------------------------------------
