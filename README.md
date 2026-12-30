@@ -1,7 +1,9 @@
 # ⚡ ドパガキラー (DopaGakiller)
 
 **👉 すぐ導入したい方はこちら（iPhone / iPad / Android / PC 導入ガイド＆ワンタップ取得）：**  
-**https://naokikiki.github.io/Dopagakiller/**
+- **日本語 / 自動判定**：https://naokikiki.github.io/Dopagakiller/  
+- **English Setup Guide**：https://naokikiki.github.io/Dopagakiller/?lang=en  
+- **🤖 Android APK 直接ダウンロード（英語＆日本語対応）**：https://github.com/Naokikiki/Dopagakiller/releases/latest/download/dopagakiller-android.apk
 
 **「自分がドパガキを卒業するため」に自作した、完全無料・オープンソース・外部通信ゼロのショート動画ブロックツール。**
 
@@ -42,11 +44,11 @@ Instagram Reels・YouTube Shorts・TikTok おすすめ・X・Facebook の無限�
    - **方法 A（Safari から 2 タップ・いちばん簡単）**：Safari で `youtube.com` を開く → アドレスバー左のメニュー（iPad はパズルマーク `🧩`）→ オレンジ丸が付いた **Userscripts** をタップ → **Always Allow…（常に許可…）** → **Always Allow on Every Website（すべてのWebサイトで常に許可）**
    - **方法 B（設定アプリから開く場合）**：iPhone の **設定 (Settings)** を開く → **いちばん下までスクロールして `アプリ (Apps)`** → `S` の **`Safari`** → 下にスクロールして **`機能拡張 (Extensions)`** → **`Userscripts`** → ① **`Allow Extension (機能拡張を許可)`** を **ON（緑）** にする → ② すぐ下の **PERMISSIONS（権限）欄にある `All Websites`（または `Other Websites` / `すべてのWebサイト`）をタップ** → 次の画面で **`Allow`（許可）** にチェックを入れる
 
-### 2. 1 タップでインストール（GitHub 公開後）
-1. Safari で公開中の `dopagakiller.user.js`（Raw URL）を開く
-2. アドレスバー左の拡張メニュー → **Userscripts** → **Install** をタップ
+### 2. 1 タップでインストール
+1. Safari で [https://naokikiki.github.io/Dopagakiller/](https://naokikiki.github.io/Dopagakiller/) を開き、**「⚡ iPhone/PC 1タップ導入 (.user.js)」** をタップ
+2. アドレスバー左の拡張メニュー → **Userscripts** → **Userscript Detected: Tap to Install** → **Install** をタップ
 
-> ※ ローカルで直接入れる場合は `index.html` の **「コードを全文コピー」** から保存してください。
+> ※ 手動で貼り付ける場合は、導入ページの **「📋 全文コピー（Safari に貼る用）」** から Userscripts → `+` → New Javascript にペーストして保存できます。
 
 ### 3. 【おすすめ】タブが増えないショートカット設定（方法 A）
 アプリを開いたとき・ホーム画面のアイコンを押したときに、**毎回新しいタブが増殖しない**ようにする Shortcuts 設定です（Instagram の例）：
@@ -76,12 +78,13 @@ Instagram Reels・YouTube Shorts・TikTok おすすめ・X・Facebook の無限�
 ## 🤖 Android（公式アプリ内ブロック版）＆ PC での使い方（完全無料）
 
 ### Android：公式 YouTube / Instagram / TikTok / Facebook アプリ内ブロック（`android/`）
-Android は OS のユーザー補助機能（`AccessibilityService`）が使えるため、**普段の公式アプリのまま**、Shorts・Reels・Explore・TikTok おすすめを開いた瞬間だけ自動で閉じる専用ネイティブアプリを同梱しています。
+Android は OS のユーザー補助機能（`AccessibilityService`）が使えるため、**普段の公式アプリのまま**、Shorts・Reels・Explore・TikTok おすすめを開いた瞬間だけ自動で閉じる専用ネイティブアプリを同梱しています（**英語・日本語両対応**）。
 
+- **1 タップでダウンロード**：[dopagakiller-android.apk（最新リリース）](https://github.com/Naokikiki/Dopagakiller/releases/latest/download/dopagakiller-android.apk) / [GitHub Releases 一覧](https://github.com/Naokikiki/Dopagakiller/releases)
 - **完全オフライン保証**：`AndroidManifest.xml` に `INTERNET` 権限を一切宣言していません（外部送信ゼロ）。
 - **検索・DM・プロフィールはそのまま使える**：Instagram の検索入力中や DM、TikTok のプロフィール／フォロー中タブは妨害しません（TikTok はおすすめを開くと自動で「プロフィール」タブへ移動）。
-- **Android 13 以降の「制限付き設定」対策もアプリ内に内蔵**：Play ストア外 APK でユーザー補助が押せない場合は、アプリ内の **「アプリ情報を開く」→ 右上 ⋮ →「制限付き設定を許可 (Allow restricted settings)」** で 10 秒で解除できます。
-- **\$0 で自動 APK ビルド＆配布**：このリポジトリを GitHub に push し、`v1.0.0` タグを打つだけで [`.github/workflows/build-and-test.yml`](./.github/workflows/build-and-test.yml) が自動で `dopagakiller-android.apk` をビルドし、GitHub Releases に公開します（Play ストア登録料・クローズドテスト不要）。
+- **Android 13 以降の「制限付き設定」対策もアプリ内に内蔵**：Play ストア外 APK でユーザー補助が押せない場合は、アプリ内の **「2. アプリ情報を開く」→ 右上 ⋮ →「制限付き設定を許可 (Allow restricted settings)」** で 10 秒で解除できます。
+- **0円 自動ビルド＆リリース**：[`.github/workflows/build-and-test.yml`](./.github/workflows/build-and-test.yml) がテスト通過後に `dopagakiller-android.apk` を自動でビルドし、GitHub Releases に公開します（Play ストア登録料・クローズドテスト不要）。
 - **ブラウザ版も併用可能**：Firefox for Android + Violentmonkey / Tampermonkey で `dopagakiller.user.js` を使うこともできます。
 
 ### PC（Chrome / Edge / Firefox / Safari）
@@ -93,11 +96,11 @@ Android は OS のユーザー補助機能（`AccessibilityService`）が使え�
 
 | 症状 | 原因と解決法 |
 |---|---|
-| Safari で普通に Shorts / Reels が見える（右下に `00:00 ⚡` が出ない） | **Settings → Apps → Safari → Extensions → Userscripts** で **All Websites → Allow** を確認。さらに Safari のメニュー（iPad は 🧩）→ **Userscripts** を一度開いて **ドパガキラー = ON** 確認後に `↻` リロード。 |
+| Safari で普通に Shorts / Reels が見える（右下に `00:00 ⚡` が出ない） | **Settings → 一番下の Apps → Safari → Extensions → Userscripts** で **Allow Extension = ON** とすぐ下の **PERMISSIONS 欄 `All Websites`（または `Other Websites`）→ Allow** を確認（または Safari で `youtube.com` を開きメニュー/🧩 → Userscripts → **Always Allow on Every Website**）。その後 **ドパガキラー = ON** を確認して `↻` リロード。 |
 | ファイルを保存したのに Userscripts の一覧に出ない | 末尾が `.user.js.txt` になっていないか、iCloud Drive の ☁️（未ダウンロード）でないか、**Userscripts アプリ → Set Userscripts Directory** のフォルダが一致しているか確認。 |
-| iPhone / iPad で公式アプリが開いてしまう | 公式アプリをホーム画面から外す／削除するか、各端末ごとに **Shortcuts → Automation → App (Is Opened / Run Immediately)** を設定。 |
+| iPhone / iPad で公式アプリが開いてしまう | 公式アプリをホーム画面から外す／削除するか、各端末ごとに **Shortcuts → Automation → App (Is Opened / Run Immediately)** を設定（iPad で `Automation is turned off` の場合は Edit → When App is Opened `⟩` → Automation = ON）。 |
 | TikTok のフォロー中一覧・相手の動画が開けない | Safari で TikTok を開いた状態で **Website Settings → Request Desktop Website** を ON にしてログイン。 |
-| Android で「制限付き設定」が出て ON にできない | アプリ内の **アプリ情報を開く → 右上 ⋮ → 制限付き設定を許可** を押してからユーザー補助を ON。 |
+| Android で「制限付き設定」が出て ON にできない | アプリ内の **2. アプリ情報を開く → 右上 ⋮ → 制限付き設定を許可** を押してからユーザー補助を ON。 |
 
 ---
 
