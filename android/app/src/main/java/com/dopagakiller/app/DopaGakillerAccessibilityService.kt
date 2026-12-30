@@ -82,7 +82,7 @@ class DopaGakillerAccessibilityService : AccessibilityService() {
                 if (!clicked) {
                     performGlobalAction(GLOBAL_ACTION_BACK)
                 }
-                notifyBlock("TikTok プロフィールへ移動")
+                notifyBlock(getString(R.string.reason_tiktok_profile))
             }
             BlockRuleEngine.ActionType.ALLOW -> Unit
         }
@@ -104,7 +104,7 @@ class DopaGakillerAccessibilityService : AccessibilityService() {
         if (prefs.showToast) {
             Toast.makeText(
                 applicationContext,
-                "⚡ ドパガキラー: $reason をブロック（今日 ${count}回 / 約${count * 5}分回復）",
+                getString(R.string.toast_blocked_fmt, reason, count, count * 5),
                 Toast.LENGTH_SHORT
             ).show()
         }
