@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#070B14"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚡ ドパガキラー (Android 公式アプリ内ブロック)"
+            android:textColor="#38BDF8"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="公式アプリのまま、ショート動画だけ遮断"
+            android:textColor="#F8FAFC"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvServiceStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#0F172A"
+            android:padding="14dp"
+            android:text="保護ステータス確認中…"
+            android:textColor="#F8FAFC"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnOpenAccessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="1. ユーザー補助設定を開いて保護を ON にする" />
+
+        <LinearLayout
+            android:id="@+id/cardOnboardingGuide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#0F172A"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="はじめての 3 ステップ導入ガイド"
+                android:textColor="#38BDF8"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:text="① 上のボタン →「インストール済みアプリ」→「ドパガキラー」を ON\n② Android 13+ で「制限付き設定」が出て押せない場合は、下のボタンからアプリ情報を開き、右上 ⋮ →「制限付き設定を許可」をタップしてから ① をやり直してください\n③ 普段の公式 YouTube / Instagram / TikTok で Shorts や Reels を開くと自動で閉じます"
+                android:textColor="#CBD5E1"
+                android:textSize="12.5sp" />
+
+            <Button
+                android:id="@+id/btnOpenAppDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="2. 「制限付き設定」が出たとき：アプリ情報を開く" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTodayStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#0F172A"
+            android:padding="14dp"
+            android:text="今日 0 回ブロック・約 0 分を取り戻しました"
+            android:textColor="#BAE6FD"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="強さプリセット"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPresetBalanced"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="バランス" />
+
+            <Button
+                android:id="@+id/btnPresetStrict"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="ストイック" />
+
+            <Button
+                android:id="@+id/btnPresetChill"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ゆるめ" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="アプリ別ブロック設定"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swYtShorts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="YouTube：Shorts 再生画面を自動で閉じる"
+            android:textColor="#F8FAFC" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swIgReels"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Instagram：Reels フィードを自動で閉じる"
+            android:textColor="#F8FAFC" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swIgExplore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Instagram：発見（Explore）一覧を閉じる（検索は許可）"
+            android:textColor="#F8FAFC" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swTtForYou"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="TikTok：おすすめ（For You）をブロック"
+            android:textColor="#F8FAFC" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swTtProfileMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="TikTok：おすすめ時に「プロフィール」タブへ自動移動"
+            android:textColor="#F8FAFC" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swFbReels"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Facebook：Reels を自動で閉じる"
+            android:textColor="#F8FAFC" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swShowToast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="ブロック時に控えめな通知トーストを表示"
+            android:textColor="#F8FAFC" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="プライバシー保証：このアプリにはインターネット通信権限がありません。すべての判定は端末内のみで完結します（MIT オープンソース）。"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
