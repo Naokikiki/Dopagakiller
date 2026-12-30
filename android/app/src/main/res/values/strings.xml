@@ -1,5 +1,38 @@
 <resources>
-    <string name="app_name">ドパガキラー</string>
-    <string name="accessibility_service_label">ドパガキラー（ショート動画ブロック）</string>
-    <string name="accessibility_service_description">YouTube Shorts・Instagram Reels・TikTok おすすめ・Facebook Reels が公式アプリ内で開かれたときだけ自動で閉じます。入力内容の取得や外部通信は一切行いません。</string>
+    <string name="app_name">DopaGakiller</string>
+    <string name="accessibility_service_label">DopaGakiller (Short-Video Blocker)</string>
+    <string name="accessibility_service_description">Automatically closes YouTube Shorts, Instagram Reels, TikTok For You, and Facebook Reels inside the official apps. Zero internet permission — never reads messages or passwords.</string>
+
+    <string name="header_badge">⚡ DopaGakiller (Android In-App Blocker)</string>
+    <string name="header_title">Block short videos right inside official apps</string>
+    <string name="status_checking">Checking protection status…</string>
+    <string name="status_active">🟢 Protected: Active inside official YouTube / Instagram / TikTok</string>
+    <string name="status_inactive">🟠 Not enabled yet: Tap below to turn on DopaGakiller</string>
+    <string name="btn_open_accessibility">1. Open Accessibility Settings &amp; Enable</string>
+
+    <string name="onboarding_title">Quick 3-Step Setup Guide</string>
+    <string name="onboarding_steps">1. Tap above → Installed apps → turn on DopaGakiller\n2. On Android 13+, if you see \"Restricted setting\", tap the button below to open App info → tap ⋮ (top right) → \"Allow restricted settings\", then repeat step 1\n3. Open YouTube, Instagram, or TikTok as usual — Shorts &amp; Reels close automatically</string>
+    <string name="btn_open_app_details">2. Saw \"Restricted setting\"? Open App Info</string>
+
+    <string name="today_stats_default">Blocked 0 times today · ~0 min reclaimed</string>
+    <string name="today_stats_fmt">Blocked %1$d times today · ~%2$d min reclaimed</string>
+
+    <string name="section_presets">Strength Presets</string>
+    <string name="preset_balanced">Balanced</string>
+    <string name="preset_strict">Strict</string>
+    <string name="preset_chill">Chill</string>
+
+    <string name="section_rules">Per-App Block Rules</string>
+    <string name="sw_yt_shorts">YouTube: Auto-close Shorts player</string>
+    <string name="sw_ig_reels">Instagram: Auto-close Reels feed</string>
+    <string name="sw_ig_explore">Instagram: Close Explore grid (Search stays allowed)</string>
+    <string name="sw_tt_foryou">TikTok: Block For You feed</string>
+    <string name="sw_tt_profile">TikTok: Auto-switch to Profile tab on For You</string>
+    <string name="sw_fb_reels">Facebook: Auto-close Reels</string>
+    <string name="sw_show_toast">Show subtle toast when blocked</string>
+
+    <string name="privacy_footer">Privacy Guarantee: This app requests ZERO internet permissions. All detection runs 100% locally on your device (MIT Open Source).</string>
+
+    <string name="reason_tiktok_profile">TikTok For You → Profile</string>
+    <string name="toast_blocked_fmt">⚡ DopaGakiller blocked %1$s (%2$d today / ~%3$d min saved)</string>
 </resources>

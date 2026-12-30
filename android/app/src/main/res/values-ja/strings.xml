@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">ドパガキラー</string>
+    <string name="accessibility_service_label">ドパガキラー（ショート動画ブロック）</string>
+    <string name="accessibility_service_description">YouTube Shorts・Instagram Reels・TikTok おすすめ・Facebook Reels が公式アプリ内で開かれたときだけ自動で閉じます。入力内容の取得や外部通信は一切行いません。</string>
+
+    <string name="header_badge">⚡ ドパガキラー (Android 公式アプリ内ブロック)</string>
+    <string name="header_title">公式アプリのまま、ショート動画だけ遮断</string>
+    <string name="status_checking">保護ステータス確認中…</string>
+    <string name="status_active">🟢 保護中：公式 YouTube / Instagram / TikTok 内で有効です</string>
+    <string name="status_inactive">🟠 未有効：下のボタンから「ドパガキラー」を ON にしてください</string>
+    <string name="btn_open_accessibility">1. ユーザー補助設定を開いて保護を ON にする</string>
+
+    <string name="onboarding_title">はじめての 3 ステップ導入ガイド</string>
+    <string name="onboarding_steps">① 上のボタン →「インストール済みアプリ」→「ドパガキラー」を ON\n② Android 13+ で「制限付き設定」が出て押せない場合は、下のボタンからアプリ情報を開き、右上 ⋮ →「制限付き設定を許可」をタップしてから ① をやり直してください\n③ 普段の公式 YouTube / Instagram / TikTok で Shorts や Reels を開くと自動で閉じます</string>
+    <string name="btn_open_app_details">2. 「制限付き設定」が出たとき：アプリ情報を開く</string>
+
+    <string name="today_stats_default">今日 0 回ブロック・約 0 分を取り戻しました</string>
+    <string name="today_stats_fmt">今日 %1$d 回ブロック・約 %2$d 分を取り戻しました</string>
+
+    <string name="section_presets">強さプリセット</string>
+    <string name="preset_balanced">バランス</string>
+    <string name="preset_strict">ストイック</string>
+    <string name="preset_chill">ゆるめ</string>
+
+    <string name="section_rules">アプリ別ブロック設定</string>
+    <string name="sw_yt_shorts">YouTube：Shorts 再生画面を自動で閉じる</string>
+    <string name="sw_ig_reels">Instagram：Reels フィードを自動で閉じる</string>
+    <string name="sw_ig_explore">Instagram：発見（Explore）一覧を閉じる（検索は許可）</string>
+    <string name="sw_tt_foryou">TikTok：おすすめ（For You）をブロック</string>
+    <string name="sw_tt_profile">TikTok：おすすめ時に「プロフィール」タブへ自動移動</string>
+    <string name="sw_fb_reels">Facebook：Reels を自動で閉じる</string>
+    <string name="sw_show_toast">ブロック時に控えめな通知トーストを表示</string>
+
+    <string name="privacy_footer">プライバシー保証：このアプリにはインターネット通信権限がありません。すべての判定は端末内のみで完結します（MIT オープンソース）。</string>
+
+    <string name="reason_tiktok_profile">TikTok プロフィールへ移動</string>
+    <string name="toast_blocked_fmt">⚡ ドパガキラー: %1$s をブロック（今日 %2$d回 / 約%3$d分回復）</string>
+</resources>

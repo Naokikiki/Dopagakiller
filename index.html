@@ -1,15 +1,31 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>⚡ ドパガキラー (DopaGakiller) — 完全無料の脱ショート動画ツール</title>
-  <meta name="description" content="完全無料・オープンソース・外部通信ゼロ。Instagram・YouTube・TikTok・X・Facebookのショート動画無限スクロールを止め、友人の投稿やストーリー・検索だけを残します。" />
-  <meta property="og:title" content="⚡ ドパガキラー (DopaGakiller) — 完全無料の脱ショート動画ツール" />
-  <meta property="og:description" content="iPhone・iPad・Android・PC対応。ショート動画の無限スクロールだけ止めて、ストーリーや友人の投稿・DM・検索はそのまま使えます。" />
+  <title>⚡ ドパガキラー (DopaGakiller) — Free Short-Video Blocker</title>
+  <meta name="description" content="100% free, open-source, zero-tracking short-video blocker for iPhone, iPad, Android &amp; PC. Block Reels, Shorts &amp; TikTok For You while keeping Stories, friends' posts, DMs, and search." />
+  <meta property="og:title" content="⚡ DopaGakiller (ドパガキラー) — 100% Free Short-Video Blocker" />
+  <meta property="og:description" content="iPhone / iPad / Android / PC. Stop infinite short-video scrolling while keeping Stories, friends' posts, DMs, and Search. 100% free &amp; open source." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://naokikiki.github.io/Dopagakiller/" />
   <meta name="twitter:card" content="summary" />
+  <script>
+    (function initLangEarly() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('lang') || '').toLowerCase();
+        const saved = localStorage.getItem('dgk_lang_v1');
+        const browserLang = (navigator.language || '').toLowerCase();
+        let lang = 'ja';
+        if (q === 'en' || q === 'ja') lang = q;
+        else if (saved === 'en' || saved === 'ja') lang = saved;
+        else if (browserLang && !browserLang.startsWith('ja')) lang = 'en';
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #070b14;
@@ -43,10 +59,12 @@
         --ok-soft: rgba(5, 150, 105, 0.1);
       }
     }
+    html[data-lang="en"] .lang-ja { display: none !important; }
+    html[data-lang="ja"] .lang-en { display: none !important; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -54,7 +72,44 @@
     .wrap {
       max-width: 840px;
       margin: 0 auto;
-      padding: 22px 16px 72px;
+      padding: 18px 16px 72px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
     }
     .card {
       background: var(--card);
@@ -108,6 +163,11 @@
     .btn-primary {
       background: var(--accent);
       color: var(--accent-dark);
+      border-color: transparent;
+    }
+    .btn-ok {
+      background: var(--ok);
+      color: #052e16;
       border-color: transparent;
     }
     .btn-secondary {
@@ -335,61 +395,113 @@
 </head>
 <body>
   <div class="wrap">
+    <!-- Top Language Bar -->
+    <div class="topbar">
+      <div class="brand-mini">⚡ DopaGakiller / ドパガキラー</div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-set-lang="ja">🇯🇵 日本語</button>
+        <button type="button" class="lang-btn" data-set-lang="en">🇺🇸 English</button>
+      </div>
+    </div>
+
     <!-- Auto-shown only in Instagram / LINE / TikTok / X in-app browsers -->
     <div id="inapp-banner" class="callout callout-warn" style="display:none; margin:0 0 14px; border-radius:16px; padding:14px 16px;">
-      <strong>📱 インスタ／SNS 内ブラウザで開いています</strong><br />
-      このままでは iPhone のダウンロードや拡張機能設定が制限されます。右上の <strong>「…」</strong>（または共有ボタン）→ <strong>「外部ブラウザで開く（Safari で開く）」</strong> で開き直してから進めてください！
+      <div class="lang-ja">
+        <strong>📱 インスタ／SNS 内ブラウザで開いています</strong><br />
+        このままではダウンロードや Safari 拡張の設定が制限されます。右上の <strong>「…」</strong>（または共有ボタン）→ <strong>「外部ブラウザで開く（Safari / Chrome で開く）」</strong> で開き直してから進めてください！
+      </div>
+      <div class="lang-en">
+        <strong>📱 Opened inside an in-app browser (Instagram / LINE / TikTok)</strong><br />
+        Downloads and browser extensions are limited here. Tap <strong>“⋯”</strong> (top right) or Share → <strong>“Open in external browser (Safari / Chrome)”</strong> first!
+      </div>
       <div class="actions" style="margin-top:10px;">
-        <button type="button" id="copy-url-btn" class="btn btn-secondary" style="padding:7px 12px; font-size:12.5px;">🔗 このページの URL をコピーして Safari に貼る</button>
+        <button type="button" id="copy-url-btn" class="btn btn-secondary" style="padding:7px 12px; font-size:12.5px;">
+          <span class="lang-ja">🔗 このページの URL をコピーしてブラウザに貼る</span>
+          <span class="lang-en">🔗 Copy Page URL to Open in Safari / Chrome</span>
+        </button>
       </div>
     </div>
 
     <!-- Hero -->
     <section class="card">
-      <span class="badge">⚡ 完全無料・MIT オープンソース・外部通信ゼロ</span>
-      <h1>ドパガキラー (DopaGakiller)</h1>
-      <p>
-        「自分がドパガキを卒業するため」に自作した、ショート動画無限スクロール遮断ツールです。
+      <span class="badge lang-ja">⚡ 完全無料・MIT オープンソース・外部通信ゼロ</span>
+      <span class="badge lang-en">⚡ 100% Free · MIT Open Source · Zero Tracking</span>
+
+      <h1 class="lang-ja">ドパガキラー (DopaGakiller)</h1>
+      <h1 class="lang-en">DopaGakiller</h1>
+
+      <p class="lang-ja">
+        「自分がショート動画依存（ドパガキ）を卒業するため」に自作した、完全無料のショート動画無限スクロール遮断ツールです。
         友人の投稿・ストーリー・フォロー中・DM・検索は残したまま、ショート動画とおすすめアルゴリズムだけを止めます。
       </p>
+      <p class="lang-en">
+        Built to break free from endless short-video scrolling — completely free, zero subscriptions, zero external tracking.
+        Blocks Instagram Reels, YouTube Shorts, TikTok For You, X &amp; Facebook Reels while keeping <strong>Stories, friends' posts, DMs, and Search</strong> intact.
+      </p>
+
       <div class="actions">
-        <a class="btn btn-primary" href="./dopagakiller.user.js">⚡ 1タップ導入（dopagakiller.user.js を開く）</a>
-        <button type="button" id="copy-script-btn" class="btn btn-secondary">📋 全文コピー（Safari に貼る用）</button>
-        <a class="btn btn-secondary" href="./dopagakiller.user.js" download="dopagakiller.user.js">⬇ ファイルを保存</a>
-        <a class="btn btn-secondary" href="#setup-guide">🧭 導入ガイドを見る</a>
-        <a class="btn btn-secondary" href="https://github.com/Naokikiki/Dopagakiller" target="_blank" rel="noopener">GitHub コード</a>
+        <a class="btn btn-primary" href="./dopagakiller.user.js">
+          <span class="lang-ja">⚡ iPhone/PC 1タップ導入 (.user.js)</span>
+          <span class="lang-en">⚡ iPhone / PC 1-Tap Install (.user.js)</span>
+        </a>
+        <a class="btn btn-ok" href="https://github.com/Naokikiki/Dopagakiller/releases/latest/download/dopagakiller-android.apk">
+          <span class="lang-ja">🤖 Android APK を直接ダウンロード</span>
+          <span class="lang-en">🤖 Download Android APK Directly</span>
+        </a>
+        <button type="button" id="copy-script-btn" class="btn btn-secondary">
+          <span class="lang-ja">📋 全文コピー（Safari に貼る用）</span>
+          <span class="lang-en">📋 Copy Script (for Safari Paste)</span>
+        </button>
+        <a class="btn btn-secondary" href="./dopagakiller.user.js" download="dopagakiller.user.js">
+          <span class="lang-ja">⬇ .user.js 保存</span>
+          <span class="lang-en">⬇ Save .user.js</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Naokikiki/Dopagakiller" target="_blank" rel="noopener">
+          <span class="lang-ja">GitHub コード</span>
+          <span class="lang-en">GitHub Source</span>
+        </a>
       </div>
       <div id="status" class="status" aria-live="polite"></div>
     </section>
 
     <!-- What it blocks -->
     <section class="card">
-      <h2>対応プラットフォームと特徴</h2>
+      <h2 class="lang-ja">対応プラットフォームと特徴</h2>
+      <h2 class="lang-en">Supported Platforms &amp; Features</h2>
       <div class="grid">
         <div class="mini">
           <strong>Instagram</strong>
-          <span>ストーリー欄は残したまま、フォロー外（Follow付き）・広告・おすすめリール棚を自動除去。DM 単発リールは次スワイプをロック。</span>
+          <span class="lang-ja">ストーリー欄は残したまま、フォロー外（Follow付き）・広告・おすすめリール棚を自動除去。DM 単発リールは次スワイプをロック。</span>
+          <span class="lang-en">Keeps Stories &amp; friends' posts, removes Suggested/Follow posts, Ads, and Reels shelves. Single DM reels stay watchable with next-swipe locked.</span>
         </div>
         <div class="mini">
           <strong>YouTube</strong>
-          <span>Shorts タブ＆棚を除去。/shorts/ は通常プレイヤーへ変換（完全ブロックも可）。自動再生 OFF・履歴は保持。</span>
+          <span class="lang-ja">Shorts タブ＆棚を除去。/shorts/ は通常プレイヤーへ変換（完全ブロックも可）。自動再生 OFF・履歴は保持。</span>
+          <span class="lang-en">Removes Shorts tabs &amp; shelves. Redirects /shorts/ to the normal player (or hard-blocks them). Autoplay OFF, watch history preserved.</span>
         </div>
         <div class="mini">
           <strong>TikTok</strong>
-          <span>トップを開くと自動で自分のプロフィールへ移動。フォロー中一覧→相手の動画一覧から選んで1本ずつ視聴。</span>
+          <span class="lang-ja">トップを開くと自動で自分のプロフィールへ移動。フォロー中一覧→相手の動画一覧から選んで1本ずつ視聴。</span>
+          <span class="lang-en">Redirects home/For You straight to your Profile. Browse your Following list and watch creators' videos one by one without endless swiping.</span>
         </div>
         <div class="mini">
-          <strong>X / Facebook + 意識ブレーキ</strong>
-          <span>X フォロー中自動優先、Facebook Reels 遮断、3段階プリセット、取り戻した時間表示＆15分リマインダー。</span>
+          <strong class="lang-ja">X / Facebook + 意識ブレーキ</strong>
+          <strong class="lang-en">X / Facebook + Mindful Brakes</strong>
+          <span class="lang-ja">X フォロー中自動優先、Facebook Reels 遮断、3段階プリセット、取り戻した時間表示＆15分リマインダー。</span>
+          <span class="lang-en">Auto-switches X to Following, blocks Facebook Reels, 3 strength presets, reclaimed-time counter &amp; gentle 15-min nudges.</span>
         </div>
       </div>
     </section>
 
     <!-- Interactive Setup Wizard -->
     <section id="setup-guide" class="card">
-      <h2>🧭 迷わない導入ガイド（チェックしながら進められます）</h2>
-      <p>
+      <h2 class="lang-ja">🧭 迷わない導入ガイド（チェックしながら進められます）</h2>
+      <h2 class="lang-en">🧭 Step-by-Step Setup Guide (Interactive Checklist)</h2>
+      <p class="lang-ja">
         お使いの端末を選んで、上から順にチェックを入れて進めてください（チェック状態はブラウザに保存されるので、設定アプリを行き来しても迷いません）。
+      </p>
+      <p class="lang-en">
+        Pick your device below and check off each step as you go (your progress is saved locally even while switching to Settings).
       </p>
 
       <div class="device-tabs" role="tablist">
@@ -402,21 +514,35 @@
       <!-- iPhone Panel -->
       <div id="panel-iphone" class="panel active">
         <div class="callout callout-warn" style="margin-bottom:12px;">
-          <strong>なぜ iPhone は Safari で使うの？</strong><br />
-          iOS の仕様上、他社アプリ（公式 YouTube / Instagram / TikTok）の中身を直接書き換えることはできません。そのため iPhone では「<strong>Safari で開いて無料拡張 Userscripts でショート動画だけ消す</strong>」仕組みにします。
+          <div class="lang-ja">
+            <strong>なぜ iPhone は Safari で使うの？</strong><br />
+            iOS の仕様上、他社アプリ（公式 YouTube / Instagram / TikTok）の中身を直接書き換えることはできません。そのため iPhone では「<strong>Safari で開いて無料拡張 Userscripts でショート動画だけ消す</strong>」仕組みにします。
+          </div>
+          <div class="lang-en">
+            <strong>Why does iPhone use Safari?</strong><br />
+            iOS sandboxing prevents any app from modifying official third-party apps (Instagram / YouTube / TikTok). So on iPhone, you open them in <strong>Safari with the free open-source Userscripts extension</strong>, which strips out only short videos and recommendations.
+          </div>
         </div>
 
         <div class="progress-bar-row">
-          <span>📱 iPhone セットアップ進捗</span>
-          <span id="prog-iphone">0 / 5 完了</span>
+          <span class="lang-ja">📱 iPhone セットアップ進捗</span>
+          <span class="lang-en">📱 iPhone Setup Progress</span>
+          <span id="prog-iphone">0 / 5</span>
         </div>
 
         <label class="step-item">
           <input type="checkbox" data-step="iphone-1" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">1</span> 無料アプリ「Userscripts」を入れて保存フォルダを決める</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <span class="lang-ja">無料アプリ「Userscripts」を入れて保存フォルダを決める</span>
+              <span class="lang-en">Install the free “Userscripts” app &amp; pick a folder</span>
+            </div>
+            <p class="step-desc lang-ja">
               App Store で <strong>Userscripts</strong>（開発元: Justin Wasack・無料）をインストール → アプリを一度開き、<strong>Set Userscripts Directory</strong> を押してフォルダ（例: <code>On My iPhone / Userscripts</code>）を選びます。
+            </p>
+            <p class="step-desc lang-en">
+              Install <strong>Userscripts</strong> (by Justin Wasack, free &amp; open source) from the App Store → open it once → tap <strong>Set Userscripts Directory</strong> and choose a folder (e.g. <code>On My iPhone / Userscripts</code>).
             </p>
           </div>
         </label>
@@ -424,24 +550,52 @@
         <label class="step-item">
           <input type="checkbox" data-step="iphone-2" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">2</span> Safari で拡張を ON ＋「すべてのWebサイト (All Websites) を許可」にする</div>
-            <p class="step-desc">
-              <strong>🅰️ 一番かんたん（Safari の中から 2 タップ・設定アプリ不要）</strong><br />
-              Safari で <code>youtube.com</code> を開く → アドレスバー左端のメニュー → オレンジ丸が付いた <strong>Userscripts</strong> をタップ → <strong>Always Allow…（常に許可…）</strong> → <strong>Always Allow on Every Website（すべてのWebサイトで常に許可）</strong> を選ぶだけ！
-            </p>
-            <p class="step-desc" style="margin-top:8px;">
-              <strong>🅱️ 設定アプリ（Settings）から開く場合（迷いやすいので順番通りに）</strong><br />
-              1. <strong>設定 (Settings)</strong> を開き、<strong>いちばん下までスクロール</strong> → <strong>アプリ (Apps)</strong><br />
-              2. <strong>S の欄にある Safari</strong> を開く → 下へスクロールして <strong>機能拡張 (Extensions)</strong> → <strong>Userscripts</strong><br />
-              3. まず <strong>Allow Extension（機能拡張を許可）</strong> を <strong>ON（緑）</strong> にする<br />
-              4. <strong>すぐ下に現れる <code>PERMISSIONS（権限）</code> 欄の <code>All Websites</code>（または <code>Other Websites</code> / <code>すべてのWebサイト</code>）の行をタップ</strong> → 次の画面で <strong>Allow（許可）</strong> を選ぶ
-            </p>
-            <pre style="margin-top:8px;font-size:11.5px;">Settings &gt; Apps &gt; Safari &gt; Extensions &gt; Userscripts
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <span class="lang-ja">Safari で拡張を ON ＋「すべてのWebサイト (All Websites) を許可」にする</span>
+              <span class="lang-en">Enable Safari Extension + Allow “All Websites” (Crucial!)</span>
+            </div>
+
+            <div class="lang-ja">
+              <p class="step-desc">
+                <strong>🅰️ 一番かんたん（Safari の中から 2 タップ・設定アプリ不要）</strong><br />
+                Safari で <code>youtube.com</code> を開く → アドレスバー左端のメニュー → オレンジ丸が付いた <strong>Userscripts</strong> をタップ → <strong>Always Allow…（常に許可…）</strong> → <strong>Always Allow on Every Website（すべてのWebサイトで常に許可）</strong> を選ぶだけ！
+              </p>
+              <p class="step-desc" style="margin-top:8px;">
+                <strong>🅱️ 設定アプリ（Settings）から開く場合（迷いやすいので順番通りに）</strong><br />
+                1. <strong>設定 (Settings)</strong> を開き、<strong>いちばん下までスクロール</strong> → <strong>アプリ (Apps)</strong><br />
+                2. <strong>S の欄にある Safari</strong> を開く → 下へスクロールして <strong>機能拡張 (Extensions)</strong> → <strong>Userscripts</strong><br />
+                3. まず <strong>Allow Extension（機能拡張を許可）</strong> を <strong>ON（緑）</strong> にする<br />
+                4. <strong>すぐ下に現れる <code>PERMISSIONS（権限）</code> 欄の <code>All Websites</code>（または <code>Other Websites</code> / <code>すべてのWebサイト</code>）の行をタップ</strong> → 次の画面で <strong>Allow（許可）</strong> を選ぶ
+              </p>
+              <pre style="margin-top:8px;font-size:11.5px;">Settings &gt; Apps &gt; Safari &gt; Extensions &gt; Userscripts
 ├─ Allow Extension（機能拡張を許可）     [ 🟢 ON ]
 └─ PERMISSIONS（権限）
    └─ All Websites / Other Websites     [ Ask &gt; ]  ← ここをタップ → Allow（許可）</pre>
-            <div class="callout callout-warn">
-              ⚠️ <strong>Allow Extension を ON にしただけ</strong>だと、下の <code>All Websites</code> が <code>Ask（確認）</code> のまま残り、YouTube や Instagram を開いても動きません！必ず <strong>Allow（許可）</strong> まで選んでください。
+              <div class="callout callout-warn">
+                ⚠️ <strong>Allow Extension を ON にしただけ</strong>だと、下の <code>All Websites</code> が <code>Ask（確認）</code> のまま残り、YouTube や Instagram を開いても動きません！必ず <strong>Allow（許可）</strong> まで選んでください。
+              </div>
+            </div>
+
+            <div class="lang-en">
+              <p class="step-desc">
+                <strong>🅰️ Easiest way (2 taps inside Safari — no Settings app needed)</strong><br />
+                Open <code>youtube.com</code> in Safari → tap the left address-bar menu icon → tap <strong>Userscripts</strong> (with orange dot) → <strong>Always Allow…</strong> → <strong>Always Allow on Every Website</strong>!
+              </p>
+              <p class="step-desc" style="margin-top:8px;">
+                <strong>🅱️ Via the iOS Settings app (exact path)</strong><br />
+                1. Open <strong>Settings</strong> → scroll all the way to the bottom → <strong>Apps</strong><br />
+                2. Find <strong>Safari</strong> (under S) → scroll down to <strong>Extensions</strong> → <strong>Userscripts</strong><br />
+                3. Turn <strong>Allow Extension</strong> <strong>ON (green)</strong><br />
+                4. Right below it under <strong>PERMISSIONS</strong>, tap <strong><code>All Websites</code></strong> (or <strong><code>Other Websites</code></strong>) → select <strong>Allow</strong>
+              </p>
+              <pre style="margin-top:8px;font-size:11.5px;">Settings &gt; Apps &gt; Safari &gt; Extensions &gt; Userscripts
+├─ Allow Extension                     [ 🟢 ON ]
+└─ PERMISSIONS
+   └─ All Websites / Other Websites    [ Ask &gt; ]  ← Tap here → Allow</pre>
+              <div class="callout callout-warn">
+                ⚠️ Turning on <strong>Allow Extension</strong> alone leaves <code>All Websites</code> set to <code>Ask</code>, so nothing will run on YouTube or Instagram until you switch it to <strong>Allow</strong>!
+              </div>
             </div>
           </div>
         </label>
@@ -449,10 +603,18 @@
         <label class="step-item">
           <input type="checkbox" data-step="iphone-3" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">3</span> ドパガキラーを 1 タップで入れる</div>
-            <p class="step-desc">
-              <strong>方法1（一番かんたん・Web公開URLから）</strong>：Safari で上の <strong>「⚡ 1タップ導入」</strong> を開く → アドレスバー左のメニュー → <strong>Userscripts</strong> → <strong>Userscript Detected: Tap to Install</strong> → <strong>Install</strong>。<br />
-              <strong>方法2（手動で入れる場合）</strong>：保存した <code>dopagakiller.user.js</code> を <strong>ファイル (Files)</strong> アプリで Step 1 の <code>Userscripts</code> フォルダへ移動（※ 末尾が <code>.user.js.txt</code> になっていないか確認）。
+            <div class="step-title">
+              <span class="step-num">3</span>
+              <span class="lang-ja">ドパガキラーを 1 タップで入れる</span>
+              <span class="lang-en">Install DopaGakiller in 1 tap</span>
+            </div>
+            <p class="step-desc lang-ja">
+              <strong>方法1（一番かんたん）</strong>：Safari で上の <strong>「⚡ iPhone/PC 1タップ導入」</strong> を開く → アドレスバー左メニュー → <strong>Userscripts</strong> → <strong>Userscript Detected: Tap to Install</strong> → <strong>Install</strong>。<br />
+              <strong>方法2（貼り付け／手動）</strong>：上の <strong>「📋 全文コピー」</strong> を押す → Safari の Userscripts ポップアップ → <code>+</code> → <strong>New Javascript</strong> → 全消ししてペースト → <strong>Save</strong>（または保存した <code>dopagakiller.user.js</code> を Files で Step 1 のフォルダへ移動）。
+            </p>
+            <p class="step-desc lang-en">
+              <strong>Method 1 (Easiest)</strong>: In Safari, tap <strong>“⚡ iPhone / PC 1-Tap Install”</strong> at the top → left address-bar menu → <strong>Userscripts</strong> → <strong>Userscript Detected: Tap to Install</strong> → <strong>Install</strong>.<br />
+              <strong>Method 2 (Paste / Files)</strong>: Tap <strong>“📋 Copy Script”</strong> above → open Safari's Userscripts popup → <code>+</code> → <strong>New Javascript</strong> → clear template, paste, and tap <strong>Save</strong> (or move the saved <code>dopagakiller.user.js</code> into your Step 1 folder in Files — make sure it doesn't end in <code>.txt</code>).
             </p>
           </div>
         </label>
@@ -460,12 +622,20 @@
         <label class="step-item">
           <input type="checkbox" data-step="iphone-4" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">4</span> 1秒で動作確認：右下に <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出れば成功！</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">4</span>
+              <span class="lang-ja">1秒で動作確認：右下に <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出れば成功！</span>
+              <span class="lang-en">1-second check: Look for <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> at bottom-right!</span>
+            </div>
+            <p class="step-desc lang-ja">
               Safari で <code>youtube.com</code> または <code>instagram.com</code> を開き、アドレスバー左メニュー → <strong>Userscripts</strong> を一度開いて <strong>ドパガキラーが ON</strong> であることを確認 → ページを<strong>再読み込み（↻）</strong>します。
             </p>
+            <p class="step-desc lang-en">
+              Open <code>youtube.com</code> or <code>instagram.com</code> in Safari → open the left address-bar menu → <strong>Userscripts</strong> to make sure <strong>DopaGakiller is toggled ON</strong> → <strong>Reload (↻)</strong> the page.
+            </p>
             <div class="callout callout-ok">
-              ✅ 画面右下に小さな <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出ていれば正常稼働中です！タップするといつでも強さプリセットや設定を変えられます。
+              <span class="lang-ja">✅ 画面右下に小さな <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出ていれば正常稼働中です！タップするといつでも強さプリセットや設定を変えられます。</span>
+              <span class="lang-en">✅ If you see the small <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> badge at the bottom-right, it's working! Tap it anytime to switch presets or toggle settings.</span>
             </div>
           </div>
         </label>
@@ -473,10 +643,18 @@
         <label class="step-item">
           <input type="checkbox" data-step="iphone-5" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">5</span> 公式アプリを開かない仕組みを作る（2パターンから選択）</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">5</span>
+              <span class="lang-ja">公式アプリを開かない仕組みを作る（2パターンから選択）</span>
+              <span class="lang-en">Stop opening the official apps by habit (pick A or B)</span>
+            </div>
+            <p class="step-desc lang-ja">
               <strong>🅰️ 一番かんたん（おすすめ・10秒）</strong>：公式 YouTube / Instagram / TikTok アプリをホーム画面から取り除く（または削除）し、Safari の共有ボタン → <strong>ホーム画面に追加 (Add to Home Screen)</strong> を使う。<br />
               <strong>🅱️ 公式アイコンを押したら自動で Safari に飛ばす</strong>：<strong>ショートカット (Shortcuts)</strong> アプリで下の「タブが増えない方法 A」を作り、<strong>オートメーション (Automation) → + → アプリ (App) → 開かれたとき (Is Opened) → すぐに実行 (Run Immediately)</strong> に紐づけます。
+            </p>
+            <p class="step-desc lang-en">
+              <strong>🅰️ Easiest (10 seconds, recommended)</strong>: Remove (or uninstall) the official Instagram / YouTube / TikTok apps from your Home Screen and use Safari's Share → <strong>Add to Home Screen</strong> instead.<br />
+              <strong>🅱️ Auto-redirect from official app icon to Safari</strong>: Build the “No-Duplicate-Tab Shortcut (Method A)” below in Apple <strong>Shortcuts</strong>, then link it to <strong>Automation → + → App → Is Opened → Run Immediately</strong>.
             </p>
           </div>
         </label>
@@ -485,26 +663,43 @@
       <!-- iPad Panel -->
       <div id="panel-ipad" class="panel">
         <div class="callout callout-warn" style="margin-bottom:12px;">
-          <strong>📲 iPad ユーザーが最初につまずく 3 つのポイント（iPhone との違い）</strong><br />
-          ① 拡張の許可ボタンはアドレスバー横の <strong>パズルマーク（🧩）</strong> にある（Manage Extensions 画面だけでは権限が許可されない）<br />
-          ② iCloud Drive 経由だと <strong>☁️ アイコン</strong> が付いたままで Userscripts が読めないことがある<br />
-          ③ iPhone から同期されたショートカットは、<strong>iPadOS 27 では初期状態で「Automation is turned off（オフ）」になって届く</strong>ため、iPad 側でスイッチを ON にする必要がある
+          <div class="lang-ja">
+            <strong>📲 iPad ユーザーが最初につまずく 3 つのポイント（iPhone との違い）</strong><br />
+            ① 拡張の許可ボタンはアドレスバー横の <strong>パズルマーク（🧩）</strong> にある（Manage Extensions 画面だけでは権限が許可されない）<br />
+            ② iCloud Drive 経由だと <strong>☁️ アイコン</strong> が付いたままで Userscripts が読めないことがある<br />
+            ③ iPhone から同期されたショートカットは、<strong>iPadOS 27 では初期状態で「Automation is turned off（オフ）」になって届く</strong>ため、iPad 側でスイッチを ON にする必要がある
+          </div>
+          <div class="lang-en">
+            <strong>📲 3 Common iPad Pitfalls (Different from iPhone)</strong><br />
+            1. Extension permissions live under the <strong>Puzzle icon (🧩)</strong> next to the address bar (toggling inside <em>Manage Extensions</em> isn't enough).<br />
+            2. If synced via iCloud Drive, files with a <strong>☁️ cloud icon</strong> aren't locally readable until downloaded.<br />
+            3. Synced Shortcuts automations arrive disabled on iPad (<strong>“Automation is turned off”</strong>) and must be turned ON in the card on iPad.
+          </div>
         </div>
 
         <div class="progress-bar-row">
-          <span>📲 iPad セットアップ進捗</span>
-          <span id="prog-ipad">0 / 5 完了</span>
+          <span class="lang-ja">📲 iPad セットアップ進捗</span>
+          <span class="lang-en">📲 iPad Setup Progress</span>
+          <span id="prog-ipad">0 / 5</span>
         </div>
 
         <label class="step-item">
           <input type="checkbox" data-step="ipad-1" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">1</span> iPad の Userscripts アプリで保存フォルダを指定する</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <span class="lang-ja">iPad の Userscripts アプリで保存フォルダを指定する</span>
+              <span class="lang-en">Set your scripts folder in the iPad Userscripts app</span>
+            </div>
+            <p class="step-desc lang-ja">
               iPad に <strong>Userscripts</strong> を入れ、アプリを開いて <strong>Set Userscripts Directory</strong> でフォルダを指定します。
             </p>
+            <p class="step-desc lang-en">
+              Install <strong>Userscripts</strong> on iPad, open it, and tap <strong>Set Userscripts Directory</strong> to select your folder.
+            </p>
             <div class="callout callout-warn">
-              ⚠️ <strong>iCloud Drive のフォルダを選んだ場合：</strong> iPad の <strong>Files（ファイル）</strong> アプリでそのフォルダを開き、<code>dopagakiller.user.js</code> に <strong>☁️（雲アイコン）</strong> が付いていたらタップして本体にダウンロード（長押し → <strong>Keep Downloaded / ダウンロードを維持</strong>）してください。迷ったら <code>On My iPad / Userscripts</code> に直接保存するのが確実です。
+              <span class="lang-ja">⚠️ <strong>iCloud Drive のフォルダを選んだ場合：</strong> iPad の <strong>Files（ファイル）</strong> アプリでそのフォルダを開き、<code>dopagakiller.user.js</code> に <strong>☁️（雲アイコン）</strong> が付いていたらタップして本体にダウンロード（長押し → <strong>Keep Downloaded / ダウンロードを維持</strong>）してください。迷ったら <code>On My iPad / Userscripts</code> に直接保存するのが確実です。</span>
+              <span class="lang-en">⚠️ <strong>Using iCloud Drive?</strong> Open the folder in Apple <strong>Files</strong>; if <code>dopagakiller.user.js</code> shows a <strong>☁️ icon</strong>, tap it (or long-press → <strong>Keep Downloaded</strong>). Using <code>On My iPad / Userscripts</code> avoids sync issues completely.</span>
             </div>
           </div>
         </label>
@@ -512,12 +707,22 @@
         <label class="step-item">
           <input type="checkbox" data-step="ipad-2" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">2</span> Safari で拡張を ON にし、すべてのWebサイト (All Websites) を許可する</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <span class="lang-ja">Safari で拡張を ON にし、すべてのWebサイト (All Websites) を許可する</span>
+              <span class="lang-en">Enable Extension &amp; Allow “All Websites” in Safari</span>
+            </div>
+            <p class="step-desc lang-ja">
               <strong>🅰️ 一番かんたん（Safari のパズルマーク 🧩 から 2 タップ）</strong><br />
               Safari で <code>youtube.com</code> を開く → アドレスバー横の <strong>パズルマーク（🧩）→ Userscripts（<code>&lt;/&gt;</code>）</strong> をタップ → 許可確認が出たら <strong>Always Allow… → Always Allow on Every Website</strong> を選ぶ！<br />
               <strong>🅱️ 設定アプリから開く場合</strong><br />
               <strong>設定 (Settings)</strong> → 左メニュー一番下の <strong>アプリ (Apps)</strong> → <strong>Safari</strong> → <strong>機能拡張 (Extensions)</strong> → <strong>Userscripts</strong> → <strong>Allow Extension</strong> を <strong>ON</strong> にし、すぐ下の <strong>PERMISSIONS（権限）</strong> 欄にある <strong>All Websites（または Other Websites）</strong> をタップ → <strong>Allow（許可）</strong> を選ぶ。
+            </p>
+            <p class="step-desc lang-en">
+              <strong>🅰️ Easiest (2 taps via Safari 🧩 icon)</strong><br />
+              Open <code>youtube.com</code> in Safari → tap <strong>🧩 → Userscripts (<code>&lt;/&gt;</code>)</strong> → <strong>Always Allow… → Always Allow on Every Website</strong>!<br />
+              <strong>🅱️ Via Settings</strong><br />
+              <strong>Settings</strong> → bottom of left sidebar <strong>Apps</strong> → <strong>Safari</strong> → <strong>Extensions</strong> → <strong>Userscripts</strong> → turn <strong>Allow Extension</strong> ON → under <strong>PERMISSIONS</strong>, tap <strong>All Websites</strong> (or <strong>Other Websites</strong>) → <strong>Allow</strong>.
             </p>
           </div>
         </label>
@@ -525,9 +730,16 @@
         <label class="step-item">
           <input type="checkbox" data-step="ipad-3" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">3</span> パズルマーク（🧩）→ Userscripts の一覧に「ドパガキラー」が出ているか確認</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">3</span>
+              <span class="lang-ja">パズルマーク（🧩）→ Userscripts の一覧に「ドパガキラー」が出ているか確認</span>
+              <span class="lang-en">Verify DopaGakiller appears &amp; is ON inside 🧩 → Userscripts</span>
+            </div>
+            <p class="step-desc lang-ja">
               Userscripts ポップアップの中に <strong>ドパガキラー</strong> が表示され、上のスイッチとスクリプトの両方が <strong>ON</strong> になっているのを確認します（Files に置いただけでは反映されず、一度ポップアップを開く必要があります）。
+            </p>
+            <p class="step-desc lang-en">
+              Open the <strong>🧩 → Userscripts</strong> popup and confirm both the master toggle and <strong>DopaGakiller</strong> are switched <strong>ON</strong>.
             </p>
           </div>
         </label>
@@ -535,9 +747,16 @@
         <label class="step-item">
           <input type="checkbox" data-step="ipad-4" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">4</span> ページを再読み込み（↻）して右下の <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> を確認</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">4</span>
+              <span class="lang-ja">ページを再読み込み（↻）して右下の <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> を確認</span>
+              <span class="lang-en">Reload (↻) and confirm <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> appears</span>
+            </div>
+            <p class="step-desc lang-ja">
               YouTube 左サイドバーの <strong>Shorts アイコン</strong> とホームの <strong>Shorts 棚</strong> が消え、右下に <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出れば iPad の Safari 側は完了です！
+            </p>
+            <p class="step-desc lang-en">
+              YouTube's Shorts sidebar icon &amp; Shorts shelves disappear and <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> appears in the bottom-right corner!
             </p>
           </div>
         </label>
@@ -545,12 +764,20 @@
         <label class="step-item">
           <input type="checkbox" data-step="ipad-5" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">5</span> iPad で「Automation is turned off」を ON にする（または公式アプリ削除）</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">5</span>
+              <span class="lang-ja">iPad で「Automation is turned off」を ON にする（または公式アプリ削除）</span>
+              <span class="lang-en">Turn ON “Automation is turned off” on iPad (or uninstall official apps)</span>
+            </div>
+            <p class="step-desc lang-ja">
               iPadOS 27 では iPhone から同期された Automation が<strong>安全のため OFF（<code>Automation is turned off</code>）で届きます</strong>。<br />
-              ① iPad の <strong>Shortcuts</strong> で対象ショートカットを長押し → <strong>Edit</strong>（または編集画面を開く）<br />
-              ② 上部の <strong>When App is Opened</strong> カード右端の <strong><code>⟩</code></strong> をタップ → <strong>Automation</strong>（または <strong>Enabled</strong>）を <strong>ON（緑）</strong>、<strong>Confirm Before Run</strong>・<strong>Notify</strong> を <strong>OFF</strong> にします（<code>Automation is turned off</code> が消えれば完了！）。<br />
-              ※ iPadOS 26 以前で同期されない場合は、iPad の <strong>Shortcuts → Automation → + → App</strong> で作成するか、公式アプリを削除して Safari だけ使ってください。
+              ① iPad の <strong>Shortcuts</strong> で対象ショートカットを長押し → <strong>Edit</strong><br />
+              ② 上部の <strong>When App is Opened</strong> カード右端の <strong><code>⟩</code></strong> をタップ → <strong>Automation</strong> を <strong>ON（緑）</strong>、<strong>Confirm Before Run</strong>・<strong>Notify</strong> を <strong>OFF</strong> にします（<code>Automation is turned off</code> が消えれば完了！）。
+            </p>
+            <p class="step-desc lang-en">
+              Synced automations arrive disabled on iPadOS (<code>Automation is turned off</code>).<br />
+              1. In <strong>Shortcuts</strong> on iPad, long-press the automation → <strong>Edit</strong>.<br />
+              2. Tap <strong><code>⟩</code></strong> on the <strong>When App is Opened</strong> card → toggle <strong>Automation</strong> <strong>ON (green)</strong>, and set <strong>Confirm Before Run</strong> &amp; <strong>Notify</strong> to <strong>OFF</strong> (or simply remove the official apps and use Safari).
             </p>
           </div>
         </label>
@@ -559,35 +786,72 @@
       <!-- Android Panel -->
       <div id="panel-android" class="panel">
         <div class="callout callout-ok" style="margin-bottom:12px;">
-          <strong>🤖 Android は公式アプリのまま直接ブロックできて超かんたん！</strong><br />
-          ブラウザに飛ばす必要はありません。普段の公式 YouTube / Instagram / TikTok / Facebook アプリのまま、ショート動画を開いた瞬間だけ自動で閉じます（インターネット通信権限ゼロ・完全オフライン）。
+          <div class="lang-ja">
+            <strong>🤖 Android は公式アプリのまま直接ブロックできて超かんたん！</strong><br />
+            ブラウザに飛ばす必要はありません。普段の公式 YouTube / Instagram / TikTok / Facebook アプリのまま、ショート動画を開いた瞬間だけ自動で閉じます（インターネット通信権限ゼロ・完全オフライン・日本語＆英語対応）。
+          </div>
+          <div class="lang-en">
+            <strong>🤖 Android blocks Shorts &amp; Reels right inside the official apps!</strong><br />
+            No browser redirect needed. Keep using your regular YouTube, Instagram, TikTok &amp; Facebook apps — DopaGakiller closes Shorts/Reels the instant they open. <strong>Zero internet permission</strong> (100% offline, English &amp; Japanese UI).
+          </div>
         </div>
 
         <div class="progress-bar-row">
-          <span>🤖 Android セットアップ進捗</span>
-          <span id="prog-android">0 / 3 完了</span>
+          <span class="lang-ja">🤖 Android セットアップ進捗</span>
+          <span class="lang-en">🤖 Android Setup Progress</span>
+          <span id="prog-android">0 / 3</span>
         </div>
 
         <label class="step-item">
           <input type="checkbox" data-step="android-1" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">1</span> 無料 APK（<code>dopagakiller-android.apk</code>）をインストール</div>
-            <p class="step-desc">
-              <a href="https://github.com/Naokikiki/Dopagakiller/releases" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">GitHub Releases</a>（または <a href="https://github.com/Naokikiki/Dopagakiller/actions" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">GitHub Actions</a> のビルド成果物）から最新の <code>dopagakiller-android.apk</code> をダウンロードしてタップ → 「提供元不明のアプリをインストール」を許可してインストールします。
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <span class="lang-ja">無料 APK（<code>dopagakiller-android.apk</code>）をダウンロードしてインストール</span>
+              <span class="lang-en">Download &amp; install the free APK (<code>dopagakiller-android.apk</code>)</span>
+            </div>
+            <p class="step-desc lang-ja">
+              下のボタンから最新の <code>dopagakiller-android.apk</code> を直接ダウンロードしてタップ → 「提供元不明のアプリをインストール」を許可してインストールします。
             </p>
+            <p class="step-desc lang-en">
+              Tap the green button below to download the latest <code>dopagakiller-android.apk</code> directly, tap the downloaded file, and allow “Install unknown apps” if prompted.
+            </p>
+            <div class="actions" style="margin-top:10px;">
+              <a class="btn btn-ok" style="padding:9px 14px; font-size:13px;" href="https://github.com/Naokikiki/Dopagakiller/releases/latest/download/dopagakiller-android.apk">
+                <span class="lang-ja">⬇ Android APK を今すぐダウンロード</span>
+                <span class="lang-en">⬇ Download dopagakiller-android.apk</span>
+              </a>
+              <a class="btn btn-secondary" style="padding:9px 14px; font-size:13px;" href="https://github.com/Naokikiki/Dopagakiller/releases" target="_blank" rel="noopener">
+                <span class="lang-ja">📦 GitHub Releases 一覧</span>
+                <span class="lang-en">📦 All GitHub Releases</span>
+              </a>
+            </div>
           </div>
         </label>
 
         <label class="step-item">
           <input type="checkbox" data-step="android-2" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">2</span> 「ユーザー補助設定」でドパガキラーを ON にする</div>
-            <p class="step-desc">
-              ドパガキラーアプリを開き、<strong>「ユーザー補助設定を開いて保護を ON にする」</strong> をタップ → <strong>インストール済みアプリ → ドパガキラー</strong> を <strong>ON</strong> にします。
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <span class="lang-ja">「ユーザー補助設定」でドパガキラーを ON にする</span>
+              <span class="lang-en">Turn on DopaGakiller in Accessibility Settings</span>
+            </div>
+            <p class="step-desc lang-ja">
+              ドパガキラーアプリを開き、<strong>「1. ユーザー補助設定を開いて保護を ON にする」</strong> をタップ → <strong>インストール済みアプリ → ドパガキラー</strong> を <strong>ON</strong> にします。
+            </p>
+            <p class="step-desc lang-en">
+              Open <strong>DopaGakiller</strong> → tap <strong>“1. Open Accessibility Settings &amp; Enable”</strong> → <strong>Installed apps → DopaGakiller</strong> → toggle <strong>ON</strong>.
             </p>
             <div class="callout callout-warn">
-              ⚠️ <strong>Android 13 以降で「制限付き設定」が出て ON にできない場合：</strong><br />
-              Play ストア外から入れたアプリに対する Android の標準ガードです。ドパガキラー内の <strong>「制限付き設定を許可する（アプリ情報）」</strong> ボタン（または <strong>設定 → アプリ → ドパガキラー</strong>）を開き、右上の <strong>⋮（点3つ）→「制限付き設定を許可 (Allow restricted settings)」</strong> を押してから、もう一度ユーザー補助を ON にしてください。
+              <div class="lang-ja">
+                ⚠️ <strong>Android 13 以降で「制限付き設定」が出て ON にできない場合：</strong><br />
+                Play ストア外から入れたアプリに対する Android の標準ガードです。ドパガキラー内の <strong>「2. アプリ情報を開く」</strong> ボタン（または <strong>設定 → アプリ → ドパガキラー</strong>）を開き、右上の <strong>⋮（点3つ）→「制限付き設定を許可」</strong> を押してから、もう一度ユーザー補助を ON にしてください。
+              </div>
+              <div class="lang-en">
+                ⚠️ <strong>Android 13+ “Restricted setting” popup?</strong><br />
+                This is Android's default guard for apps installed outside the Play Store. Tap <strong>“2. Open App Info”</strong> inside DopaGakiller (or go to <strong>Settings → Apps → DopaGakiller</strong>) → tap <strong>⋮ (top right) → “Allow restricted settings”</strong> → then go back and turn on Accessibility.
+              </div>
             </div>
           </div>
         </label>
@@ -595,10 +859,18 @@
         <label class="step-item">
           <input type="checkbox" data-step="android-3" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">3</span> 動作確認（普段の公式アプリで Shorts / Reels を開く）</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">3</span>
+              <span class="lang-ja">動作確認（普段の公式アプリで Shorts / Reels を開く）</span>
+              <span class="lang-en">Test it in your official YouTube / Instagram / TikTok app</span>
+            </div>
+            <p class="step-desc lang-ja">
               公式 YouTube で Shorts を開くと自動で戻り、TikTok でおすすめを開くと自動でプロフィールタブへ切り替われば完了です！<br />
               （※ ブラウザ版を使いたい場合は Firefox for Android + Violentmonkey / Tampermonkey でも <code>dopagakiller.user.js</code> が動きます）
+            </p>
+            <p class="step-desc lang-en">
+              Open Shorts in YouTube or Reels in Instagram — it closes automatically! TikTok For You automatically jumps to your Profile tab.<br />
+              <em>(Prefer browser mode on Android? Firefox for Android + Violentmonkey/Tampermonkey also runs <code>dopagakiller.user.js</code>.)</em>
             </p>
           </div>
         </label>
@@ -607,17 +879,26 @@
       <!-- PC Panel -->
       <div id="panel-pc" class="panel">
         <div class="progress-bar-row">
-          <span>💻 PC（Mac / Windows）セットアップ進捗</span>
-          <span id="prog-pc">0 / 2 完了</span>
+          <span class="lang-ja">💻 PC（Mac / Windows）セットアップ進捗</span>
+          <span class="lang-en">💻 PC (Mac / Windows) Setup Progress</span>
+          <span id="prog-pc">0 / 2</span>
         </div>
 
         <label class="step-item">
           <input type="checkbox" data-step="pc-1" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">1</span> ブラウザ拡張を入れる</div>
-            <p class="step-desc">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <span class="lang-ja">ブラウザ拡張を入れる</span>
+              <span class="lang-en">Install a Userscript browser extension</span>
+            </div>
+            <p class="step-desc lang-ja">
               <strong>Chrome / Edge / Firefox</strong>：<strong>Violentmonkey</strong> または <strong>Tampermonkey</strong> を追加。<br />
               <strong>Mac Safari</strong>：App Store で無料の <strong>Userscripts</strong> を追加。
+            </p>
+            <p class="step-desc lang-en">
+              <strong>Chrome / Edge / Firefox</strong>: Install <strong>Violentmonkey</strong> or <strong>Tampermonkey</strong>.<br />
+              <strong>Mac Safari</strong>: Install the free <strong>Userscripts</strong> app from the Mac App Store.
             </p>
           </div>
         </label>
@@ -625,9 +906,16 @@
         <label class="step-item">
           <input type="checkbox" data-step="pc-2" />
           <div class="step-body">
-            <div class="step-title"><span class="step-num">2</span> <code>dopagakiller.user.js</code> をインストールしてリロード</div>
-            <p class="step-desc">
-              上の <strong>「⚡ 1タップ導入」</strong> をクリックすると拡張機能のインストール画面が開きます。完了後、YouTube / Instagram / TikTok / X を再読み込みして右下に <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出れば完了です。
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <span class="lang-ja"><code>dopagakiller.user.js</code> をインストールしてリロード</span>
+              <span class="lang-en">Install <code>dopagakiller.user.js</code> &amp; reload</span>
+            </div>
+            <p class="step-desc lang-ja">
+              上の <strong>「⚡ iPhone/PC 1タップ導入」</strong> をクリックすると拡張機能のインストール画面が開きます。完了後、YouTube / Instagram / TikTok / X を再読み込みして右下に <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> が出れば完了です。
+            </p>
+            <p class="step-desc lang-en">
+              Click <strong>“⚡ iPhone / PC 1-Tap Install”</strong> at the top to open the extension install dialog. Reload YouTube / Instagram / TikTok / X and look for <span class="pill-demo"><span class="pill-dot"></span>00:00 ⚡</span> in the bottom-right corner.
             </p>
           </div>
         </label>
@@ -636,111 +924,179 @@
 
     <!-- Method A Shortcut -->
     <section class="card">
-      <h2>🧭 タブが増えない iPhone / iPad ショートカット（方法 A）</h2>
-      <p>公式アプリを押すたびに Safari タブが増殖しないよう、開いているタブを再利用するレシピです（Instagram の例）：</p>
+      <h2 class="lang-ja">🧭 タブが増えない iPhone / iPad ショートカット（方法 A）</h2>
+      <h2 class="lang-en">🧭 No-Duplicate-Tab iPhone / iPad Shortcut (Method A)</h2>
+      <p class="lang-ja">公式アプリを押すたびに Safari タブが増殖しないよう、開いているタブを再利用するレシピです（Instagram の例）：</p>
+      <p class="lang-en">Reuses your existing Safari tab instead of opening a new tab every time you tap an app icon (Instagram example):</p>
       <pre>1. Find Tabs（Safari）→ Add Filter: URL contains instagram.com
-2. If [Tabs] has any value
-     Get Item from List → First Item from [Tabs]
-     Switch Tab（または Open Tab）→ [Item from List]
-3. Otherwise
-     Text → x-safari-https://www.instagram.com/
-     Open URLs → [Text]
-4. End If</pre>
-      <p style="margin-top:10px;">
-        <strong>各サービス用 URL：</strong><br />
-        ・Instagram：<code>x-safari-https://www.instagram.com/</code>（ストーリー維持＋フォロー外自動除去）<br />
-        ・YouTube：<code>x-safari-https://m.youtube.com/</code>（iPad は <code>x-safari-https://www.youtube.com/</code> でも OK）<br />
+2. Count（Items in Tabs）
+3. If [Count] is greater than 0
+     Open Tab [First Item of Tabs]
+   Otherwise
+     Open URLs: x-safari-https://www.instagram.com/
+   End If</pre>
+      <p class="lang-ja" style="margin-top:8px;">
+        ・YouTube：<code>x-safari-https://m.youtube.com/</code><br />
         ・TikTok：<code>x-safari-https://www.tiktok.com/@あなたのID</code>
       </p>
-      <div class="callout callout-warn">
-        💡 <strong>公式アプリをタップしたときに自動実行するには：</strong><br />
-        Shortcuts アプリ → 下部/左部の <strong>Automation</strong> → <strong>+</strong> → <strong>App</strong> → 対象アプリを選択・<strong>Is Opened</strong>・<strong>Run Immediately</strong> → 作成したショートカットを指定します（※ iPhone と iPad それぞれで設定が必要です）。
-      </div>
+      <p class="lang-en" style="margin-top:8px;">
+        • YouTube: <code>x-safari-https://m.youtube.com/</code><br />
+        • TikTok: <code>x-safari-https://www.tiktok.com/@your_username</code>
+      </p>
     </section>
 
     <!-- Troubleshooting -->
     <section id="troubleshooting" class="card">
-      <h2>🛟 うまく動かないときチェックリスト（よくある詰まり全集）</h2>
+      <h2 class="lang-ja">🛟 うまく動かないときチェックリスト（よくある詰まり全集）</h2>
+      <h2 class="lang-en">🛟 Troubleshooting FAQ</h2>
 
       <details>
-        <summary>Safari で普通に YouTube Shorts や Reels が見えてしまう（右下に 00:00 ⚡ が出ない）</summary>
-        <ul>
+        <summary>
+          <span class="lang-ja">Safari で普通に YouTube Shorts や Reels が見えてしまう（右下に 00:00 ⚡ が出ない）</span>
+          <span class="lang-en">YouTube Shorts or Reels still appear in Safari (no 00:00 ⚡ badge)</span>
+        </summary>
+        <ul class="lang-ja">
           <li><strong>設定 (Settings) → 一番下の アプリ (Apps) → Safari → 機能拡張 (Extensions) → Userscripts</strong> を開き、<strong>Allow Extension = ON</strong> のすぐ下にある <strong>PERMISSIONS（権限）欄の All Websites（または Other Websites）</strong> をタップして <strong>Allow（許可）</strong> になっているか確認してください（または Safari で <code>youtube.com</code> を開き、メニュー/🧩 → Userscripts → <strong>Always Allow on Every Website</strong>）。</li>
           <li>iPhone はアドレスバー左メニュー、iPad はアドレスバー横の <strong>パズルマーク（🧩）→ Userscripts</strong> を一度開き、リストに <strong>ドパガキラー</strong> が表示＆ON になっているか確認 → <strong>再読み込み（↻）</strong>してください。</li>
           <li>それでも反応しないときは、Safari の機能拡張設定で Userscripts を <strong>一度 OFF → ON</strong> にしてリロードすると直ることが多いです。</li>
         </ul>
+        <ul class="lang-en">
+          <li>Go to <strong>Settings → bottom Apps → Safari → Extensions → Userscripts</strong> and make sure <strong>Allow Extension = ON</strong> AND under <strong>PERMISSIONS</strong>, <strong>All Websites</strong> (or <strong>Other Websites</strong>) is set to <strong>Allow</strong> (or tap menu/🧩 → Userscripts → <strong>Always Allow on Every Website</strong> directly on <code>youtube.com</code>).</li>
+          <li>Open the Safari menu (or 🧩 on iPad) → <strong>Userscripts</strong> once to verify <strong>DopaGakiller</strong> is listed &amp; toggled ON → reload (↻).</li>
+          <li>If still stuck, toggle Userscripts OFF then back ON in Safari Extensions and reload.</li>
+        </ul>
       </details>
 
       <details>
-        <summary>iPad に入れたのに動かない／リストにスクリプトが出てこない</summary>
-        <ul>
+        <summary>
+          <span class="lang-ja">iPad に入れたのに動かない／リストにスクリプトが出てこない</span>
+          <span class="lang-en">Installed on iPad but the script doesn't show up or run</span>
+        </summary>
+        <ul class="lang-ja">
           <li><strong>iCloud Drive 同期の罠</strong>：Files アプリで <code>dopagakiller.user.js</code> に <strong>☁️ アイコン</strong> が付いていたら、タップして本体へダウンロード（長押し → <strong>Keep Downloaded</strong>）してください。</li>
           <li><strong>フォルダ未指定</strong>：iPad の <strong>Userscripts アプリ本体</strong> を開いて <strong>Set Userscripts Directory</strong> で保存先フォルダを指定し直してください。</li>
           <li><strong>ファイル名の罠</strong>：<code>dopagakiller.user.js.txt</code> のように末尾に <code>.txt</code> が付いていないか確認してください。</li>
           <li><strong>Manage Extensions 画面だけでは不十分</strong>：右上の ✓ で閉じたあと、アドレスバー横の <strong>🧩 → Userscripts</strong> を開いて <strong>Always Allow on Every Website</strong> を許可してください。</li>
         </ul>
+        <ul class="lang-en">
+          <li><strong>iCloud Drive cloud icon (☁️)</strong>: In Files, tap or long-press <code>dopagakiller.user.js</code> → <strong>Keep Downloaded</strong>.</li>
+          <li><strong>Directory not set</strong>: Open the <strong>Userscripts app</strong> on iPad → tap <strong>Set Userscripts Directory</strong> again.</li>
+          <li><strong>Hidden <code>.txt</code> extension</strong>: Make sure the filename ends with <code>.user.js</code>, not <code>.user.js.txt</code>.</li>
+          <li><strong>Manage Extensions isn't enough</strong>: Tap <strong>🧩 → Userscripts</strong> in Safari's toolbar and choose <strong>Always Allow on Every Website</strong>.</li>
+        </ul>
       </details>
 
       <details>
-        <summary>iPhone / iPad でアイコンを押すと、普通に公式アプリが開いてしまう</summary>
-        <ul>
+        <summary>
+          <span class="lang-ja">iPhone / iPad でアイコンを押すと、普通に公式アプリが開いてしまう</span>
+          <span class="lang-en">Tapping the app icon still opens the official app on iPhone / iPad</span>
+        </summary>
+        <ul class="lang-ja">
           <li>公式アプリ自体を消す（またはホーム画面から外す）のが一番確実です。</li>
           <li>公式アプリから Safari へ自動転送したい場合は、<strong>Shortcuts → Automation → App (Is Opened / Run Immediately)</strong> を端末ごとに設定してください（iPad に同期された Automation が <code>Automation is turned off</code> になっている場合は、該当項目を <strong>Edit → When App is Opened 右端の <code>⟩</code> → Automation = ON</strong> に切り替えます）。</li>
         </ul>
+        <ul class="lang-en">
+          <li>The cleanest fix is to remove or uninstall the official apps and use Safari Home Screen bookmarks.</li>
+          <li>For auto-redirect, set up <strong>Shortcuts → Automation → App (Is Opened / Run Immediately)</strong> on each device (on iPad, if it says <code>Automation is turned off</code>, tap <strong>Edit → When App is Opened <code>⟩</code> → Automation = ON</strong>).</li>
+        </ul>
       </details>
 
       <details>
-        <summary>TikTok でフォロー中一覧や相手の動画が開けない</summary>
-        <ul>
+        <summary>
+          <span class="lang-ja">TikTok でフォロー中一覧や相手の動画が開けない</span>
+          <span class="lang-en">Can't open Following list or a creator's videos on TikTok in Safari</span>
+        </summary>
+        <ul class="lang-ja">
           <li>Safari のモバイル表示だと TikTok 側がタップを制限してアプリへ誘導することがあります。</li>
           <li>TikTok を開いた状態でアドレスバーのメニュー → <strong>Website Settings（Webサイトの設定）→ Request Desktop Website（デスクトップ用Webサイトを表示）</strong> を <strong>ON</strong> にしてログインすると、プロフィール → フォロー中一覧 → 相手の動画一覧まで全部開けるようになります。</li>
         </ul>
-      </details>
-
-      <details>
-        <summary>Android で「制限付き設定」が出てユーザー補助を ON にできない</summary>
-        <ul>
-          <li>Android 13 以降の標準セキュリティ仕様です。</li>
-          <li><strong>設定 → アプリ → ドパガキラー</strong> を開き、右上の <strong>⋮ → 「制限付き設定を許可 (Allow restricted settings)」</strong> をタップしてから、ユーザー補助を ON にしてください。</li>
+        <ul class="lang-en">
+          <li>TikTok's mobile web layout tries to push taps into the app.</li>
+          <li>While on <code>tiktok.com</code> in Safari, open the address-bar menu → <strong>Website Settings → Request Desktop Website = ON</strong> and sign in. Your Profile → Following list → creator videos will all work smoothly.</li>
         </ul>
       </details>
 
       <details>
-        <summary>Instagram のストーリーが表示されない／逆にストーリーも消したい</summary>
-        <ul>
+        <summary>
+          <span class="lang-ja">Android で「制限付き設定」が出てユーザー補助を ON にできない</span>
+          <span class="lang-en">Android shows “Restricted setting” when enabling Accessibility</span>
+        </summary>
+        <ul class="lang-ja">
+          <li>Android 13 以降の標準セキュリティ仕様です。</li>
+          <li><strong>設定 → アプリ → ドパガキラー</strong> を開き、右上の <strong>⋮ → 「制限付き設定を許可 (Allow restricted settings)」</strong> をタップしてから、ユーザー補助を ON にしてください。</li>
+        </ul>
+        <ul class="lang-en">
+          <li>This is standard Android 13+ protection for sideloaded APKs.</li>
+          <li>Open <strong>Settings → Apps → DopaGakiller</strong> (or tap <strong>“2. Open App Info”</strong> inside the app) → tap top-right <strong>⋮ → “Allow restricted settings”</strong> → then enable Accessibility.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>
+          <span class="lang-ja">Instagram のストーリーが表示されない／逆にストーリーも消したい</span>
+          <span class="lang-en">Instagram Stories are missing / or I want to hide Stories too</span>
+        </summary>
+        <ul class="lang-ja">
           <li>URL に <code>?variant=following</code> が付いていると Instagram 側の仕様でストーリー欄が消えます。通常の <code>https://www.instagram.com/</code> を開けば、ストーリーを残したままフォロー外投稿だけ除去されます。</li>
           <li>逆にストーリーも消したい場合は、画面右下の ⚡ ボタンから「フォロー中専用URLへ強制切替」を ON にするか、下の AI 改造プロンプトを使ってください。</li>
+        </ul>
+        <ul class="lang-en">
+          <li>Instagram hides Stories if your URL has <code>?variant=following</code>. Opening normal <code>https://www.instagram.com/</code> keeps Stories while filtering out Suggested/Follow posts and Ads.</li>
+          <li>Want to hide Stories too? Tap the ⚡ button at bottom-right and enable “Force Following URL” or use the AI prompt below.</li>
         </ul>
       </details>
     </section>
 
     <!-- AI Prompts -->
     <section id="ai-prompts" class="card">
-      <h2>🤖 AI で自分仕様に改造するプロンプト集</h2>
-      <p><code>dopagakiller.user.js</code> を ChatGPT / Gemini / Claude に貼って、以下を送るだけで自由に改造できます。</p>
+      <h2 class="lang-ja">🤖 AI で自分仕様に改造するプロンプト集</h2>
+      <h2 class="lang-en">🤖 Customize It Yourself with AI (Copy-Paste Prompts)</h2>
+      <p class="lang-ja"><code>dopagakiller.user.js</code> を ChatGPT / Gemini / Claude に貼って、以下を送るだけで自由に改造できます。</p>
+      <p class="lang-en">Paste <code>dopagakiller.user.js</code> into ChatGPT, Gemini, or Claude and send any prompt below — zero coding required:</p>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span>① Instagram のストーリーも消したい</span>
-          <button type="button" class="copy-sm" data-copy="この dopagakiller.user.js に、Instagram ホーム上部のストーリー欄も非表示にする設定（デフォルトON）を追加して、設定モーダルから切り替えられるようにしてください。innerHTMLは使わないでください。">コピー</button>
+          <span class="lang-ja">① Instagram のストーリーも消したい</span>
+          <span class="lang-en">1. Hide Instagram Stories too</span>
+          <button type="button" class="copy-sm"
+            data-copy-ja="この dopagakiller.user.js に、Instagram ホーム上部のストーリー欄も非表示にする設定（デフォルトON）を追加して、設定モーダルから切り替えられるようにしてください。innerHTMLは使わないでください。"
+            data-copy-en="Add a toggle (default ON) to this dopagakiller.user.js that also hides the Stories tray at the top of Instagram Home, editable from the settings modal. Do not use innerHTML (keep it Trusted Types safe).">
+            <span class="lang-ja">コピー</span>
+            <span class="lang-en">Copy</span>
+          </button>
         </div>
-        <code>この dopagakiller.user.js に、Instagram ホーム上部のストーリー欄も非表示にする設定を追加して...</code>
+        <code class="lang-ja">この dopagakiller.user.js に、Instagram ホーム上部のストーリー欄も非表示にする設定を追加して...</code>
+        <code class="lang-en">Add a toggle (default ON) to this dopagakiller.user.js that also hides Instagram Stories...</code>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span>② YouTube ホームのおすすめ動画も全部消したい</span>
-          <button type="button" class="copy-sm" data-copy="この dopagakiller.user.js に、YouTube のホーム画面（/）でおすすめ動画一覧を非表示にして検索バーと登録チャンネルだけ残す設定を追加してください。Trusted Types CSP に違反しないよう innerHTML は使わないでください。">コピー</button>
+          <span class="lang-ja">② YouTube ホームのおすすめ動画も全部消したい</span>
+          <span class="lang-en">2. Hide the entire YouTube Home recommendation feed</span>
+          <button type="button" class="copy-sm"
+            data-copy-ja="この dopagakiller.user.js に、YouTube のホーム画面（/）でおすすめ動画一覧を非表示にして検索バーと登録チャンネルだけ残す設定を追加してください。Trusted Types CSP に違反しないよう innerHTML は使わないでください。"
+            data-copy-en="Add a setting to this dopagakiller.user.js to hide the YouTube Home (/) recommendation feed so only the search bar and Subscriptions remain. Do not use innerHTML so YouTube Trusted Types CSP stays satisfied.">
+            <span class="lang-ja">コピー</span>
+            <span class="lang-en">Copy</span>
+          </button>
         </div>
-        <code>この dopagakiller.user.js に、YouTube のホーム画面でおすすめ動画一覧を非表示にして...</code>
+        <code class="lang-ja">この dopagakiller.user.js に、YouTube のホーム画面でおすすめ動画一覧を非表示にして...</code>
+        <code class="lang-en">Add a setting to this dopagakiller.user.js to hide the YouTube Home recommendation feed...</code>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span>③ 滞在リマインダーを 5 分ごとにしたい</span>
-          <button type="button" class="copy-sm" data-copy="この dopagakiller.user.js の nudgeMinutes の選択肢に 5分ごと を追加し、デフォルトを 5 に変更してください。">コピー</button>
+          <span class="lang-ja">③ 滞在リマインダーを 5 分ごとにしたい</span>
+          <span class="lang-en">3. Change the mindful nudge reminder to every 5 minutes</span>
+          <button type="button" class="copy-sm"
+            data-copy-ja="この dopagakiller.user.js の nudgeMinutes の選択肢に 5分ごと を追加し、デフォルトを 5 に変更してください。"
+            data-copy-en="Add a 5-minute option to nudgeMinutes in this dopagakiller.user.js and set the default to 5.">
+            <span class="lang-ja">コピー</span>
+            <span class="lang-en">Copy</span>
+          </button>
         </div>
-        <code>この dopagakiller.user.js の nudgeMinutes の選択肢に 5分ごと を追加し、デフォルトを 5 に変更して...</code>
+        <code class="lang-ja">この dopagakiller.user.js の nudgeMinutes の選択肢に 5分ごと を追加し、デフォルトを 5 に変更して...</code>
+        <code class="lang-en">Add a 5-minute option to nudgeMinutes in this dopagakiller.user.js and set default to 5...</code>
       </div>
     </section>
   </div>
@@ -748,6 +1104,34 @@
   <script>
     const statusEl = document.getElementById('status');
     const CHECK_KEY = 'dgk_setup_checks_v1';
+    const LANG_KEY = 'dgk_lang_v1';
+
+    function getLang() {
+      return document.documentElement.dataset.lang === 'en' ? 'en' : 'ja';
+    }
+
+    function applyLang(lang, updateUrl) {
+      const safeLang = lang === 'en' ? 'en' : 'ja';
+      document.documentElement.dataset.lang = safeLang;
+      document.documentElement.lang = safeLang;
+      document.title = safeLang === 'en'
+        ? '⚡ DopaGakiller — 100% Free Short-Video Blocker'
+        : '⚡ ドパガキラー (DopaGakiller) — 完全無料の脱ショート動画ツール';
+      try {
+        localStorage.setItem(LANG_KEY, safeLang);
+      } catch (_) {}
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-set-lang') === safeLang);
+      });
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', safeLang);
+          window.history.replaceState(null, '', url.toString());
+        } catch (_) {}
+      }
+      updateProgress();
+    }
 
     function loadChecks() {
       try {
@@ -760,9 +1144,7 @@
     function saveChecks(map) {
       try {
         localStorage.setItem(CHECK_KEY, JSON.stringify(map));
-      } catch (_) {
-        // ignore
-      }
+      } catch (_) {}
     }
 
     function selectDevice(dev) {
@@ -775,16 +1157,22 @@
     }
 
     function updateProgress() {
+      const en = getLang() === 'en';
       ['iphone', 'ipad', 'android', 'pc'].forEach((dev) => {
         const boxes = document.querySelectorAll('#panel-' + dev + ' input[type="checkbox"]');
         let done = 0;
         boxes.forEach((b) => { if (b.checked) done++; });
         const el = document.getElementById('prog-' + dev);
-        if (el) el.textContent = `${done} / ${boxes.length} 完了`;
+        if (el) el.textContent = en ? `${done} / ${boxes.length} done` : `${done} / ${boxes.length} 完了`;
       });
     }
 
-    // Auto-select matching device tab
+    // Initialize language buttons + auto-select matching device tab
+    applyLang(getLang(), false);
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-set-lang'), true));
+    });
+
     (function detectInitialDevice() {
       const ua = navigator.userAgent || '';
       const isIpad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -815,9 +1203,7 @@
         try {
           await navigator.clipboard.writeText(text);
           return true;
-        } catch (_) {
-          // fallback below
-        }
+        } catch (_) {}
       }
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -847,10 +1233,11 @@
     const copyUrlBtn = document.getElementById('copy-url-btn');
     if (copyUrlBtn) {
       copyUrlBtn.addEventListener('click', async () => {
+        const en = getLang() === 'en';
         const ok = await copyTextSafe(window.location.href);
         statusEl.textContent = ok
-          ? '✓ URL をコピーしました！Safari を開いてアドレスバーに貼り付けてください'
-          : 'URL バーからコピーして Safari で開いてください';
+          ? (en ? '✓ URL copied! Paste it into Safari or Chrome.' : '✓ URL をコピーしました！Safari や Chrome のアドレスバーに貼り付けてください')
+          : (en ? 'Please copy the URL from the address bar and open in Safari/Chrome.' : 'URL バーからコピーして外部ブラウザで開いてください');
         setTimeout(() => { statusEl.textContent = ''; }, 4000);
       });
     }
@@ -858,22 +1245,26 @@
     const copyScriptBtn = document.getElementById('copy-script-btn');
     if (copyScriptBtn) {
       copyScriptBtn.addEventListener('click', async () => {
+        const en = getLang() === 'en';
         copyScriptBtn.disabled = true;
-        const orig = copyScriptBtn.textContent;
-        copyScriptBtn.textContent = '⏳ 読み込み中...';
         try {
           const res = await fetch('./dopagakiller.user.js', { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const code = await res.text();
           const ok = await copyTextSafe(code);
           statusEl.textContent = ok
-            ? '✓ dopagakiller.user.js 全文をコピーしました！Safari の Userscripts →「+」→ New Javascript にペーストして保存してください'
-            : 'コピーできない場合は「⚡ 1タップ導入」または「⬇ ファイルを保存」を使ってください';
+            ? (en
+              ? '✓ Copied full dopagakiller.user.js! In Safari Userscripts → “+” → New Javascript → Paste & Save.'
+              : '✓ dopagakiller.user.js 全文をコピーしました！Safari の Userscripts →「+」→ New Javascript にペーストして保存してください')
+            : (en
+              ? 'Could not copy automatically. Use “1-Tap Install” or “Save .user.js” instead.'
+              : 'コピーできない場合は「1タップ導入」または「.user.js 保存」を使ってください');
         } catch (_) {
-          statusEl.textContent = '読み込みに失敗しました。「⚡ 1タップ導入」または「⬇ ファイルを保存」を使ってください';
+          statusEl.textContent = en
+            ? 'Failed to load script. Use “1-Tap Install” or “Save .user.js”.'
+            : '読み込みに失敗しました。「1タップ導入」または「.user.js 保存」を使ってください';
         } finally {
           copyScriptBtn.disabled = false;
-          copyScriptBtn.textContent = orig;
           setTimeout(() => { statusEl.textContent = ''; }, 5000);
         }
       });
@@ -881,11 +1272,12 @@
 
     document.querySelectorAll('.copy-sm').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy') || '';
+        const en = getLang() === 'en';
+        const text = btn.getAttribute(en ? 'data-copy-en' : 'data-copy-ja') || '';
         const ok = await copyTextSafe(text);
         statusEl.textContent = ok
-          ? '✓ AIカスタマイズ用プロンプトをコピーしました'
-          : 'コピーできない場合は上のテキストを手動で選択してください';
+          ? (en ? '✓ AI customization prompt copied!' : '✓ AIカスタマイズ用プロンプトをコピーしました')
+          : (en ? 'Select the text manually to copy.' : 'コピーできない場合は上のテキストを手動で選択してください');
         setTimeout(() => { statusEl.textContent = ''; }, 3000);
       });
     });

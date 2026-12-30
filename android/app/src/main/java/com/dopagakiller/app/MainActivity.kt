@@ -74,14 +74,14 @@ class MainActivity : AppCompatActivity() {
     private fun refreshStatus() {
         val enabled = isAccessibilityEnabled()
         tvServiceStatus.text = if (enabled) {
-            "🟢 保護中：公式 YouTube / Instagram / TikTok 内で有効です"
+            getString(R.string.status_active)
         } else {
-            "🟠 未有効：下のボタンから「ドパガキラー」を ON にしてください"
+            getString(R.string.status_inactive)
         }
         cardOnboardingGuide.visibility = if (enabled) View.GONE else View.VISIBLE
         val count = prefs.getBlockedToday()
         val mins = prefs.getReclaimedMinutesToday()
-        tvTodayStats.text = "今日 ${count} 回ブロック・約 ${mins} 分を取り戻しました"
+        tvTodayStats.text = getString(R.string.today_stats_fmt, count, mins)
     }
 
     private fun isAccessibilityEnabled(): Boolean {
