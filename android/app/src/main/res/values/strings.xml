@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ドパガキラー</string>
+    <string name="accessibility_service_label">ドパガキラー（ショート動画ブロック）</string>
+    <string name="accessibility_service_description">YouTube Shorts・Instagram Reels・TikTok おすすめ・Facebook Reels が公式アプリ内で開かれたときだけ自動で閉じます。入力内容の取得や外部通信は一切行いません。</string>
+</resources>

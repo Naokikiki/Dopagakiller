@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.DopaGakiller" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#38BDF8</item>
+        <item name="colorOnPrimary">#082F49</item>
+        <item name="android:statusBarColor">#070B14</item>
+        <item name="android:navigationBarColor">#070B14</item>
+    </style>
+</resources>
